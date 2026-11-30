@@ -1,21 +1,20 @@
-# HDMI Pocket Monitor
+# HDMI Pocket Monitor (HPM)
 
-Repository ใหม่: https://github.com/pongallery/HDMI-Pocket-Monitor
+เปลี่ยนมือถือ Android เป็นมอนิเตอร์กล้องผ่าน HDMI Capture สำหรับงานวิดีโอ พร้อม Peaking, Zebra, Histogram / Waveform และตารางจัดองค์ประกอบ เริ่ม/หยุดบันทึกและปรับค่าที่กล้อง
 
-ย้ายเฉพาะซอร์สปัจจุบันและแพ็กเกจล่าสุด 0.17.0 ไม่รวมแพ็กเกจรุ่นเก่า APK/ZIP ใน downloads/0.17.0 เก็บตรงกับต้นฉบับที่ตรวจแล้ว รวม source ZIP และ BUILD_INFO ซึ่งระบุ commit จาก repository เดิม การเปลี่ยน URL/เครื่องมือบิลด์ใน repository ใหม่นี้เป็นงานหลัง release นั้น ไม่ได้อ้างว่า APK เก่าบิลด์จาก commit ใหม่นี้
+- [เว็บไซต์ดาวน์โหลดและวิธีใช้](https://pongallery.github.io/HDMI-Pocket-Monitor/) · [Canoroid — โครงการจากเจ้าของเดียวกัน](https://pongallery.github.io/Canoroid/)
+- **[ชุดติดตั้ง HPM-0.18.0-install.zip](downloads/0.18.0/HPM-0.18.0-install.zip?raw=true)** มี APK คู่มือ และ checksum
+- [APK](downloads/0.18.0/HPM-0.18.0.apk?raw=true) · [source ZIP](downloads/0.18.0/HPM-0.18.0-source.zip?raw=true)
+- [ติดตั้งและใช้งาน](docs/INSTALL_TH.md) · [สิ่งที่เปลี่ยน](docs/RELEASE_0.18.0.md) · [ผลทดสอบ](docs/TEST_RESULTS.md)
+- [SHA256SUMS](downloads/0.18.0/SHA256SUMS) · [BUILD_INFO](downloads/0.18.0/BUILD_INFO.json)
 
-APK 0.17.0 ยังแสดงลิงก์เดิมในหน้าเกี่ยวกับ การเปลี่ยนชื่อ/เครดิต/URL ในตัวแอปควรทำพร้อม release ถัดไป ไม่เปลี่ยน package ID หรือกุญแจเซ็นโดยไม่จำเป็น
+**0.18.0-prototype** เปลี่ยนชื่อแอป โลโก้ ชื่อไฟล์ และหน้าเกี่ยวกับ เพิ่มหน้าเว็บภาษาไทย การรับภาพ UVC และเครื่องมือมอนิเตอร์คงเดิม ยังไม่ได้ทดสอบรุ่นนี้บนกล้อง/มือถือจริง ไม่รองรับการสั่งกล้อง USB โดยตรง งานภาพนิ่ง หรือการไลฟ์
 
-เครื่องมือตรวจใช้ tests/release-baseline.json เก็บ SHA256 ของ native และลายนิ้วมือใบรับรองจากรุ่นเดิม จึงไม่ต้องดาวน์โหลด APK เก่ามาเปรียบเทียบ เก็บกุญแจเซ็นแยกจาก Git; กุญแจไม่อยู่ใน ZIP ซอร์ส
+Android 8+ แนวนอน ARM 32/64 บิตหรือ x86_64 ใช้ package และลายเซ็นเดิม versionCode 23 จึงอัปเดตทับรุ่นเดิมได้ เก็บเฉพาะดาวน์โหลดรุ่นล่าสุด ไม่รวมกุญแจเซ็นใน Git หรือ ZIP
 
-**0.17.0-prototype** เพิ่มโซนเว้นข้อมูลกล้องก่อนวิเคราะห์ Peaking (ค่าเริ่มต้นเหมาะกับ HUD ของ M50 ตามภาพที่ผู้ใช้ส่งมา), หัวป๊อปอัปเป็นแถบสีเข้มพร้อมเส้นแบ่งชัด และเพิ่มเครดิต **itsamachom** กับ URL โครงการในหน้าเกี่ยวกับ ยังไม่เปลี่ยนชื่อแอปและยังไม่เพิ่มการส่งไลฟ์
+พัฒนาโดย **itsamachom** · Repository: https://github.com/pongallery/HDMI-Pocket-Monitor
 
-- **[ZIP ติดตั้ง: APK + คู่มือ + checksum](downloads/0.17.0/600D-Companion-0.17.0-install.zip?raw=true)**
-- [APK](downloads/0.17.0/600D-Companion-0.17.0-prototype.apk?raw=true) / [source ZIP](downloads/0.17.0/600D-Companion-0.17.0-source.zip?raw=true)
-- [ติดตั้งและใช้งาน](docs/INSTALL_TH.md) / [สิ่งที่เปลี่ยน](docs/RELEASE_0.17.0.md) / [ผลทดสอบ](docs/TEST_RESULTS.md)
-- [SHA256SUMS](downloads/0.17.0/SHA256SUMS) / [BUILD_INFO](downloads/0.17.0/BUILD_INFO.json)
-
-Android 8+ แนวนอน ARM 32/64 บิตหรือ x86_64 ใช้ package/signing key เดิม versionCode 22 ติดตั้งทับได้จากเงื่อนไขลายเซ็น แต่ยังไม่ได้ทดลอง Android installer จริง
+[โลโก้ SVG](docs/assets/HPM-logo.svg) · [แนวคิดโลโก้ PNG](docs/assets/HPM-logo.png) · [การเปิด GitHub Pages](docs/WEBSITE_TH.md)
 
 ## ใช้งานตามลำดับ
 
@@ -37,7 +36,7 @@ Android 8+ แนวนอน ARM 32/64 บิตหรือ x86_64 ใช้ p
 
 **ตั้งค่า → เกี่ยวกับ** อ่าน versionName/versionCode จากแพ็กเกจที่ติดตั้งจริง พร้อมพัฒนาโดย itsamachom และ [URL โครงการ](https://github.com/itsamachom/Canon-EOS-to-mobile) เปิดในเบราว์เซอร์เมื่อผู้ใช้กด ไม่เพิ่ม internet permission ให้แอป
 
-[ผังตัวอย่าง 4:3](docs/images/monitor-layout-0.17.0.png) / [16:9](docs/images/monitor-layout-0.17.0-16x9.png) เป็นภาพสังเคราะห์จาก MonitorLayout ไม่ใช่ภาพหน้าจอ Android
+[ผังตัวอย่าง 4:3](docs/images/monitor-layout-0.18.0.png) / [16:9](docs/images/monitor-layout-0.18.0-16x9.png) เป็นภาพสังเคราะห์จาก MonitorLayout ไม่ใช่ภาพหน้าจอ Android
 
 ## Peaking กับข้อความกล้อง
 
@@ -62,7 +61,7 @@ Android 8+ แนวนอน ARM 32/64 บิตหรือ x86_64 ใช้ p
 
 ต้องทดสอบกล้องกด REC ได้เมื่อไม่มีสาย → ได้เมื่อเสียบ HDMI ก่อนเริ่มแอป → ได้ก่อน/ระหว่าง/หลังรับภาพจริงอย่างน้อย 3 รอบ ดู [VIDEO_VALIDATION_TH.md](docs/VIDEO_VALIDATION_TH.md) หากใช้ ML ใช้ Force HDMI-VGA = OFF เป็นฐาน
 
-ผู้ใช้ส่งภาพ 600D/ML ผ่าน HDMI ได้ แต่เคยมีสัดส่วนเปลี่ยนและสัญญาณหลุด ยังไม่รับรองว่า 0.17.0 แก้ปุ่มกล้อง/สัญญาณ/ความหน่วงแล้ว รุ่นนี้ไม่มีผลทดลอง Android/emulator/600D/Capture จริงโดยผู้พัฒนา การทดสอบ geometry/codec/build/signature ไม่แทนผลฮาร์ดแวร์
+ผู้ใช้ส่งภาพ 600D/ML ผ่าน HDMI ได้ แต่เคยมีสัดส่วนเปลี่ยนและสัญญาณหลุด ยังไม่รับรองว่า 0.18.0 แก้ปุ่มกล้อง/สัญญาณ/ความหน่วงแล้ว รุ่นนี้ไม่มีผลทดลอง Android/emulator/600D/Capture จริงโดยผู้พัฒนา การทดสอบ geometry/codec/build/signature ไม่แทนผลฮาร์ดแวร์
 
 UVC ไม่ให้โหมด/REC/ISO/shutter/พื้นที่การ์ดเป็นตัวเลขแยก เห็นข้อมูล Canon/ML เฉพาะที่กล้องฝังมากับภาพ ขนาด/เฟรมเรต Capture ไม่ยืนยัน HDMI input หรือไฟล์กล้อง ภาพที่ต้นทางตัดหรือรายละเอียดที่ไม่ได้ส่งมาแอปคืนไม่ได้ Focus 2×/4× ไม่เพิ่มรายละเอียดต้นทาง
 
@@ -79,4 +78,4 @@ bash build-android.sh
 python3 tests/inspect-apk.py
 ```
 
-กำหนด TOOLCHAIN/NDK_ROOT ได้ ผลลัพธ์ `build/600D-Companion-0.17.0-prototype.apk` กุญแจ `build/prototype.keystore` ไม่แจกในซอร์ส บิลด์เองอาจลงทับ APK สาธารณะไม่ได้ Native สาม ABI มี 16KiB ELF alignment
+กำหนด TOOLCHAIN/NDK_ROOT ได้ ผลลัพธ์ `build/HPM-0.18.0.apk` กุญแจ `build/prototype.keystore` ไม่แจกในซอร์ส บิลด์เองอาจลงทับ APK สาธารณะไม่ได้ Native สาม ABI มี 16KiB ELF alignment

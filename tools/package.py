@@ -14,7 +14,7 @@ for path in ['analysis-tests.txt','native-frame-tests.txt','native-jni-tests.txt
 proof=json.loads((root/'build/apk-tests.json').read_text())
 assert uvc and layout and proof['passed'] and proof['version']==version and proof['uvc_only'] and proof['legacy_camera_classes_absent'] and proof['uvc_only_attach_filter'] and proof['same_signer_as_0_4_0'],'Missing matching HDMI-only proof'
 commit=git('rev-parse','HEAD').decode().strip()
-apk=root/'build'/f'600D-Companion-{version_name}.apk';apk_sha=hashlib.sha256(apk.read_bytes()).hexdigest()
+apk=root/'build'/f'HPM-{version}.apk';apk_sha=hashlib.sha256(apk.read_bytes()).hexdigest()
 assert proof['apk_sha256']==apk_sha,'Inspected APK changed'
 with zipfile.ZipFile(apk) as z:assert z.testzip() is None and 'classes.dex' in z.namelist()
 chain=pathlib.Path(os.environ.get('TOOLCHAIN',root/'build/toolchain'));signer=pathlib.Path(os.environ.get('BUILD_TOOLS',chain/'android-15'))/'apksigner'
@@ -24,19 +24,19 @@ def certificate(file):
 cert=certificate(apk);same=json.loads((root/'tests/release-baseline.json').read_text())['signing_certificate_sha256']==cert
 if '--require-signer-match' in sys.argv:assert same,'Signer must match prior public APK'
 out=root/'downloads'/version;out.mkdir(parents=True,exist_ok=True);shutil.copy2(apk,out/apk.name)
-source=out/f'600D-Companion-{version}-source.zip'
-source.write_bytes(git('archive','--format=zip','--prefix=Canon-EOS-to-mobile-source/',commit,'app','tools','tests','docs','README.md','LICENSE','.gitignore','build-android.sh','test.sh'))
+source=out/f'HPM-{version}-source.zip'
+source.write_bytes(git('archive','--format=zip','--prefix=HPM-source/',commit,'app','tools','tests','docs','README.md','LICENSE','.gitignore','build-android.sh','test.sh'))
 with zipfile.ZipFile(source) as z:
     assert z.testzip() is None
     assert not any(n.endswith(('.keystore','.jks','.apk','.FIR','.BIN')) for n in z.namelist())
     assert not any('/app/src/main/java/art/photoui/companion/'+name+'.java' in n for n in z.namelist() for name in ['Ptp','EosCamera','PhotoWorkflow','RecSample'])
     for path in (root/'app').rglob('*'):
-        if path.is_file():assert z.read('Canon-EOS-to-mobile-source/'+path.relative_to(root).as_posix())==path.read_bytes()
+        if path.is_file():assert z.read('HPM-source/'+path.relative_to(root).as_posix())==path.read_bytes()
 copy_files=[('docs/INSTALL_TH.md','INSTALL_TH.md'),(f'docs/RELEASE_{version}.md','RELEASE_NOTES.md'),('docs/TEST_RESULTS.md','TEST_RESULTS.md'),('docs/VIDEO_VALIDATION_TH.md','VIDEO_VALIDATION_TH.md'),('docs/HDMI_CAPTURE_TH.md','HDMI_CAPTURE_TH.md'),('docs/LIVESTREAM_OPTIONS_TH.md','LIVESTREAM_OPTIONS_TH.md'),('docs/NATIVE_NOTICES.txt','NATIVE_NOTICES.txt'),('LICENSE','LICENSE')]
 for src,name in copy_files:shutil.copy2(root/src,out/name)
 info={
- 'version':version_name,'version_code':version_code,'package':manifest.attrib['package'],'launcher_label':'HDMI Video Monitor',
- 'repository':'https://github.com/pongallery/HDMI-Pocket-Monitor','source_commit':commit,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+ 'version':version_name,'version_code':version_code,'package':manifest.attrib['package'],'launcher_label':'HDMI Pocket Monitor',
+ 'website':'https://pongallery.github.io/HDMI-Pocket-Monitor/','related_project':'https://pongallery.github.io/Canoroid/','repository':'https://github.com/pongallery/HDMI-Pocket-Monitor','source_commit':commit,'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
  'min_android_api':26,'target_android_api':35,'build_tools':'35.0.0','java_compiler':'ECJ 3.39.0','ndk':'r27c',
  'physical_android_tested':False,'android_emulator_tested':False,'physical_camera_tested':False,'physical_capture_tested':False,
  'signing_certificate_sha256':cert,'signer_matches_public_0_4_0':same,'signing':'prototype key; private key not included',
@@ -54,7 +54,7 @@ info={
 }
 (out/'BUILD_INFO.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
 bundle_names=[apk.name,*[name for _,name in copy_files],'BUILD_INFO.json']
-bundle=out/f'600D-Companion-{version}-install.zip'
+bundle=out/f'HPM-{version}-install.zip'
 with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
     for name in bundle_names:z.write(out/name,name)
     z.writestr('SHA256SUMS',''.join(hashlib.sha256((out/n).read_bytes()).hexdigest()+'  '+n+'\n' for n in bundle_names))
