@@ -17,9 +17,8 @@ with zipfile.ZipFile(apk) as z:
                 offset,address,align=(ph[2],ph[3],ph[7]) if wide else (ph[1],ph[2],ph[7]);assert align>=16384 and offset%16384==address%16384,'16 KiB ELF alignment'
         for method in ['create','run','stop','destroy']:assert ('Java_art_photoui_companion_UvcNative_'+method).encode() in elf
         assert b'libc++_shared.so' not in elf,'Runtime statically linked'
-    prior=root/'downloads/0.9.1/600D-Companion-0.9.1-prototype.apk'
-    with zipfile.ZipFile(prior) as old:
-        native_unchanged=all(z.read('lib/'+abi+'/libuvc_transport.so')==old.read('lib/'+abi+'/libuvc_transport.so') for abi in expected)
+    baseline_info=json.loads((root/'tests/release-baseline.json').read_text())
+    native_unchanged=all(hashlib.sha256(z.read('lib/'+abi+'/libuvc_transport.so')).hexdigest()==baseline_info['native_sha256'][abi] for abi in expected)
     assert native_unchanged,'Unexpected native transport change'
     assert 'res/raw/native_notices.txt' in z.namelist()
     data=z.read('classes.dex')
@@ -69,8 +68,7 @@ assert 'android.hardware.camera' in manifest and 'extractNativeLibs' in manifest
 def cert(file):
     s=subprocess.check_output([str(chain/'apksigner'),'verify','--print-certs',str(file)],text=True)
     return re.search(r'certificate SHA-256 digest: (\S+)',s).group(1)
-baseline=root/'downloads/0.4.0/600D-Companion-0.4.0-prototype.apk'
-same_signer=cert(apk)==cert(baseline) if baseline.exists() else None
+same_signer=cert(apk)==baseline_info['signing_certificate_sha256']
 if '--require-signer-match' in sys.argv:assert same_signer,'Release signer must match public 0.4.0'
 result={'passed':True,'version':'0.17.0','apk_sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'native_pipeline_present':True,'uvc_only':True,'native_transport_matches_0_9_1':native_unchanged,'legacy_camera_classes_absent':True,'uvc_only_attach_filter':True,'webview_and_gallery_absent':True,'landscape_manifest':True,'phone_clock_format_absent':True,'rail_layout_classes_present':True,'same_signer_as_0_4_0':same_signer,'uvc_native_abis':list(expected),'elf_16k_page_compatible':True,'camera_permission_only':True,'scope_renderer_not_android_view':True,'peaking_area_present':True,'custom_popup_header_present':True,'developer_project_link_present':True,'simple_framing_menu_present':True,'opaque_popup_themes':True,'workflow_groups_present':True,'about_package_version_reader_present':True,'android_runtime_tested':False,'hardware_fps_tested':False}
 (root/'build/apk-tests.json').write_text(json.dumps(result,indent=2)+'\n')

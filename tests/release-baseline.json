@@ -1,0 +1,10 @@
+{
+  "origin_repository": "https://github.com/itsamachom/Canon-EOS-to-mobile",
+  "native_baseline_version": "0.9.1",
+  "native_sha256": {
+    "arm64-v8a": "4a26c3b8423b1b6353f8bcf817b9cd6a5e28a78d9777212c96958ab22c27727f",
+    "armeabi-v7a": "85173abfc19e39112dd79ae9ce7c0db7824451eb4d90e592de045fdbaef428ce",
+    "x86_64": "a2112509682c520706e0b627121d5bc1bee83d034451f3ba582bf9b8902c7084"
+  },
+  "signing_certificate_sha256": "396b7327295a4cf19c75b5278a1e63b49b221fa400947f02d29037e2ec11d757"
+}
